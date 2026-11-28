@@ -28,7 +28,7 @@
 @push('scripts')
 <script>
 (function () {
-    const WF_API = 'https://fati-api.alertaraqc.com/api';
+    const WF_API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
 
     let workflowItem = null;
     let workflowBusy = false;

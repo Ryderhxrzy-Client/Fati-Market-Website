@@ -106,9 +106,11 @@ document.addEventListener('DOMContentLoaded', async function() {
     attachEventListeners();
 });
 
+const API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
+
 async function loadStudents() {
     try {
-        const response = await fetch('https://fati-api.alertaraqc.com/api/admin/students', {
+        const response = await fetch(`${API}/admin/students`, {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Accept': 'application/json'
@@ -273,7 +275,7 @@ async function submitVerificationAction() {
     }
 
     try {
-        const endpoint = `https://fati-api.alertaraqc.com/api/admin/students/${userId}/${action}`;
+        const endpoint = `${API}/admin/students/${userId}/${action}`;
         const body = (action === 'block') ? JSON.stringify({ reason }) : undefined;
 
         const response = await fetch(endpoint, {

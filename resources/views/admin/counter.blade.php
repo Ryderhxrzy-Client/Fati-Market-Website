@@ -62,7 +62,7 @@
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script>
-    const API = 'https://fati-api.alertaraqc.com/api';
+    const API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
     const token = document.querySelector('meta[name="api-token"]')?.getAttribute('content') || '';
     const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' };
 

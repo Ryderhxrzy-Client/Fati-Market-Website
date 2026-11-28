@@ -15,7 +15,7 @@ use Tests\TestCase;
  */
 class ProfilePasswordTest extends TestCase
 {
-    private const ENDPOINT = 'https://fati-api.alertaraqc.com/api/account/password';
+    private const ENDPOINT = 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api/account/password';
 
     private array $session = [
         'admin_token' => 'test-admin-token',
@@ -90,7 +90,7 @@ class ProfilePasswordTest extends TestCase
 
     public function test_the_admin_can_correct_their_own_name(): void
     {
-        Http::fake(['https://fati-api.alertaraqc.com/api/profile' => function ($request) {
+        Http::fake(['https://fati-market-backend-production-fxmr3v.laravel.cloud/api/profile' => function ($request) {
             $this->assertSame('PUT', $request->method());
             $this->assertSame('Bearer test-admin-token', $request->header('Authorization')[0]);
             $this->assertSame('Ofelia', $request['first_name']);
@@ -127,7 +127,7 @@ class ProfilePasswordTest extends TestCase
 
     public function test_the_profile_page_offers_the_name_form(): void
     {
-        Http::fake(['fati-api.alertaraqc.com/api/*' => Http::response(['data' => []])]);
+        Http::fake(['fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []])]);
 
         $response = $this->withSession($this->session)->get('/profile');
 
@@ -140,7 +140,7 @@ class ProfilePasswordTest extends TestCase
 
     public function test_the_profile_page_offers_the_form(): void
     {
-        Http::fake(['fati-api.alertaraqc.com/api/*' => Http::response(['data' => []])]);
+        Http::fake(['fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []])]);
 
         $response = $this->withSession($this->session)->get('/profile');
 

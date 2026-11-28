@@ -46,7 +46,7 @@
 @push('scripts')
 <script>
 window.FMMeetup = (function () {
-    const API = 'https://fati-api.alertaraqc.com/api';
+    const API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
     let hours = null;
     let resolveWith = null;
     let picked = { date: null, time: null };

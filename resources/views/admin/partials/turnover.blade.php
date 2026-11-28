@@ -43,7 +43,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function () {
-    const TV_API = @json(rtrim(config('services.fati.url', 'https://fati-api.alertaraqc.com/api'), '/'));
+    const TV_API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
     const TV_HANDOFF_URL = @json(route('admin.turnover.handoff'));
     const TV_COMPLETE_URL = @json(url('/counter/turnover'));
     const TV_STATUSES = @json(\App\Services\TurnoverService::STATUSES);

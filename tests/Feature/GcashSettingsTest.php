@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class GcashSettingsTest extends TestCase
 {
-    private const ENDPOINT = 'https://fati-api.alertaraqc.com/api/admin/settings/gcash';
+    private const ENDPOINT = 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/settings/gcash';
 
     protected function setUp(): void
     {

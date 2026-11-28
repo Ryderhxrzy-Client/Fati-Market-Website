@@ -36,10 +36,10 @@ class AdminPagesRenderTest extends TestCase
         $this->session['login_timestamp'] = time();
 
         Http::fake([
-            'fati-api.alertaraqc.com/api/admin/settings/gcash' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/settings/gcash' => Http::response(['data' => [
                 'account_name' => 'Ofelia', 'account_number' => '09171234567', 'qr_image_url' => null,
             ]]),
-            'fati-api.alertaraqc.com/api/admin/dashboard' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/dashboard' => Http::response(['data' => [
                 'users' => ['total_students' => 3, 'active_students' => 2, 'pending_students' => 1, 'verified_students' => 2],
                 'items' => ['total_items' => 4, 'private_items' => 1, 'public_items' => 1, 'acquired_items' => 1, 'reserved_items' => 0, 'sold_items' => 1],
                 'recent_activities' => [
@@ -48,19 +48,19 @@ class AdminPagesRenderTest extends TestCase
                     'pending_verifications' => [['student_name' => 'Juan', 'email' => 'juan@student.fatima.edu.ph']],
                 ],
             ]]),
-            'fati-api.alertaraqc.com/api/categories' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/categories' => Http::response(['data' => [
                 ['category_id' => 1, 'name' => 'Textbooks', 'description' => 'Books', 'item_count' => 2],
             ]]),
-            'fati-api.alertaraqc.com/api/admin/items*' => Http::response(['data' => [[
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/items*' => Http::response(['data' => [[
                 'item_id' => 7, 'seller_id' => 2, 'seller_email' => 'juan@student.fatima.edu.ph', 'title' => 'Calculator',
                 'description' => 'Works', 'status' => 'acquired', 'created_at' => '2026-09-01T10:00:00Z',
                 'photos' => ['https://cdn.test/one.jpg', 'https://cdn.test/two.jpg', 'https://cdn.test/three.jpg'],
                 'seller_asking_price' => '150.00', 'acquisition_price' => '150.00', 'seller_payout_status' => 'unpaid',
             ]]]),
-            'fati-api.alertaraqc.com/api/admin/transactions/profit-summary' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/transactions/profit-summary' => Http::response(['data' => [
                 'total_profit_points' => 10, 'monthly_profit_points' => 5, 'completed_transactions' => 2, 'average_profit_per_transaction' => 5,
             ]]),
-            'fati-api.alertaraqc.com/api/admin/activity*' => Http::response(['data' => [[
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/activity*' => Http::response(['data' => [[
                 'action' => 'purchase',
                 'user' => 'Ofelia Store',
                 'user_id' => 1,
@@ -74,7 +74,7 @@ class AdminPagesRenderTest extends TestCase
                 'subject' => ['user_id' => 2, 'name' => 'Sheryl Cris Carigma', 'photo' => 'https://cdn.test/sheryl.jpg', 'role' => 'student', 'email' => 's@student.fatima.edu.ph'],
                 'details' => [['label' => 'Buyer', 'value' => 'Sheryl Cris Carigma'], ['label' => 'Amount due', 'value' => '250.00']],
             ]]]),
-            'fati-api.alertaraqc.com/api/*' => Http::response(['data' => []]),
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []]),
         ]);
     }
 

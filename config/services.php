@@ -17,7 +17,7 @@ return [
     // The Fati Market API. Every admin screen reads and writes through it;
     // this is the one place its address is written down.
     'fati' => [
-        'url' => env('FATI_API_URL', 'https://fati-api.alertaraqc.com/api'),
+        'url' => env('FATI_API_URL', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'),
     ],
 
     'postmark' => [

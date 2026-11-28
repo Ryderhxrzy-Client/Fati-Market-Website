@@ -46,7 +46,7 @@
                     </div>
                     <div class="flex justify-between gap-4">
                         <span style="color: var(--ink-500);">API</span>
-                        <span class="font-medium" style="font-family: ui-monospace, monospace; font-size: 12px;">fati-api.alertaraqc.com</span>
+                        <span class="font-medium" style="font-family: ui-monospace, monospace; font-size: 12px;">{{ parse_url((string) config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), PHP_URL_HOST) }}</span>
                     </div>
                     <p style="color: var(--ink-500); font-size: 12.5px; margin: 0; padding-top: 6px; border-top: 1px solid var(--line);">
                         Every change here is live for the mobile app the moment it is saved.

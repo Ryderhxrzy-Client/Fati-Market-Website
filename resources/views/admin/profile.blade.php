@@ -294,8 +294,9 @@
     (async function () {
         const token = document.querySelector('meta[name="api-token"]')?.getAttribute('content') || '';
         const target = document.getElementById('walletPoints');
+        const API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
         try {
-            const response = await fetch('https://fati-api.alertaraqc.com/api/wallet', {
+            const response = await fetch(`${API}/wallet`, {
                 headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' },
             });
             const payload = await response.json().catch(() => ({}));

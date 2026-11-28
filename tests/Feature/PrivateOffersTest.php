@@ -29,7 +29,7 @@ class PrivateOffersTest extends TestCase
         Http::preventStrayRequests();
 
         Http::fake([
-            'fati-api.alertaraqc.com/api/admin/items*' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/items*' => Http::response(['data' => [
                 [
                     'item_id' => 11, 'seller_id' => 2, 'seller_email' => 'juan@student.fatima.edu.ph',
                     'title' => 'Nursing scrub suit', 'status' => 'pending', 'photos' => [],
@@ -52,7 +52,7 @@ class PrivateOffersTest extends TestCase
                     'created_at' => '2026-09-16T10:00:00Z',
                 ],
             ]]),
-            'fati-api.alertaraqc.com/api/*' => Http::response(['data' => []]),
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []]),
         ]);
     }
 

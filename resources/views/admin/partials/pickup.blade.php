@@ -39,7 +39,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function () {
-    const PU_API = @json(rtrim(config('services.fati.url', 'https://fati-api.alertaraqc.com/api'), '/'));
+    const PU_API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
     const PU_HANDOFF_URL = @json(route('admin.pickup.handoff'));
 
     let order = null;

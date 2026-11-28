@@ -29,7 +29,7 @@ class SoldItemsTest extends TestCase
         Http::preventStrayRequests();
 
         Http::fake([
-            'fati-api.alertaraqc.com/api/admin/items*' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/items*' => Http::response(['data' => [
                 [
                     'item_id' => 31, 'seller_id' => 2, 'seller_email' => 'juan@student.fatima.edu.ph',
                     'title' => 'Scientific calculator', 'status' => 'sold',
@@ -62,7 +62,7 @@ class SoldItemsTest extends TestCase
                     'sale' => null,
                 ],
             ]]),
-            'fati-api.alertaraqc.com/api/*' => Http::response(['data' => []]),
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []]),
         ]);
     }
 

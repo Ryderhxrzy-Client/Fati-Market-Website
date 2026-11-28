@@ -28,7 +28,7 @@ class AcquiredItemsTest extends TestCase
         Http::preventStrayRequests();
 
         Http::fake([
-            'fati-api.alertaraqc.com/api/admin/items*' => Http::response(['data' => [
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/admin/items*' => Http::response(['data' => [
                 [
                     'item_id' => 21, 'seller_id' => 2, 'seller_email' => 'juan@student.fatima.edu.ph',
                     'title' => 'Scientific calculator', 'status' => 'acquired', 'photos' => [],
@@ -53,7 +53,7 @@ class AcquiredItemsTest extends TestCase
                     'is_turnover_verified' => true, 'acquired_at' => '2026-09-16T11:00:00Z',
                 ],
             ]]),
-            'fati-api.alertaraqc.com/api/*' => Http::response(['data' => []]),
+            'fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []]),
         ]);
     }
 

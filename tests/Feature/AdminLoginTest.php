@@ -15,7 +15,7 @@ use Tests\TestCase;
  */
 class AdminLoginTest extends TestCase
 {
-    private const LOGIN = 'https://fati-api.alertaraqc.com/api/login';
+    private const LOGIN = 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api/login';
 
     protected function setUp(): void
     {

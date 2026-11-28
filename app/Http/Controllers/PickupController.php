@@ -29,7 +29,7 @@ class PickupController extends Controller
 
     private function api(): string
     {
-        return rtrim(config('services.fati.url', 'https://fati-api.alertaraqc.com/api'), '/');
+        return rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/');
     }
 
     // ── The desk computer ────────────────────────────────────────────────

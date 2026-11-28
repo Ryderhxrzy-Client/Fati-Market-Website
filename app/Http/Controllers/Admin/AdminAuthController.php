@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Session;
 
 class AdminAuthController extends Controller
 {
+    private function api(string $path = ''): string
+    {
+        return rtrim((string) config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/') . $path;
+    }
     /**
      * Show the admin login form.
      */
@@ -40,7 +44,7 @@ class AdminAuthController extends Controller
                     'Content-Type' => 'application/json',
                     'X-Requested-With' => 'XMLHttpRequest',
                 ])
-                ->post('https://fati-api.alertaraqc.com/api/login', [
+                ->post($this->api('/login'), [
                     'email' => $request->email,
                     'password' => $request->password,
                 ]);
@@ -194,7 +198,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', [
+                ->get($this->api('/admin/items'), [
                     'status' => 'private',
                 ]);
 
@@ -232,7 +236,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', [
+                ->get($this->api('/admin/items'), [
                     'status' => 'acquired',
                 ]);
 
@@ -261,7 +265,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', [
+                ->get($this->api('/admin/items'), [
                     'status' => 'public',
                 ]);
 
@@ -290,7 +294,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', [
+                ->get($this->api('/admin/items'), [
                     'status' => 'reserved',
                 ]);
 
@@ -319,7 +323,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', [
+                ->get($this->api('/admin/items'), [
                     'status' => 'sold',
                 ]);
 
@@ -348,7 +352,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/students');
+                ->get($this->api('/admin/students'));
 
             $students = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -414,7 +418,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/points/given');
+                ->get($this->api('/points/given'));
 
             $transactions = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -443,7 +447,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/points/received');
+                ->get($this->api('/points/received'));
 
             $transactions = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -472,7 +476,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/transactions/cash');
+                ->get($this->api('/admin/transactions/cash'));
 
             $transactions = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -501,7 +505,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/transactions/trade');
+                ->get($this->api('/admin/transactions/trade'));
 
             $transactions = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -530,7 +534,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/transactions/profit-summary');
+                ->get($this->api('/admin/transactions/profit-summary'));
 
             if ($response->successful()) {
                 $data = $response->json()['data'] ?? [];
@@ -576,7 +580,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', ['status' => 'acquired']);
+                ->get($this->api('/admin/items'), ['status' => 'acquired']);
 
             if ($response->successful()) {
                 $items = $response->json()['data'] ?? [];
@@ -596,7 +600,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', ['status' => 'sold']);
+                ->get($this->api('/admin/items'), ['status' => 'sold']);
 
             if ($sold->successful()) {
                 $reportData['total_sold'] = count($sold->json()['data'] ?? []);
@@ -626,7 +630,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/items', ['status' => 'sold']);
+                ->get($this->api('/admin/items'), ['status' => 'sold']);
 
             if ($response->successful()) {
                 $items = $response->json()['data'] ?? [];
@@ -670,7 +674,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/transactions/profit-summary');
+                ->get($this->api('/admin/transactions/profit-summary'));
 
             if ($response->successful()) {
                 $data = $response->json()['data'] ?? [];
@@ -715,7 +719,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/reports/profit');
+                ->get($this->api('/admin/reports/profit'));
 
             if ($response->successful()) {
                 $data = $response->json()['data'] ?? [];
@@ -758,7 +762,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/reports/categories');
+                ->get($this->api('/admin/reports/categories'));
 
             if ($response->successful()) {
                 $data = $response->json()['data'] ?? [];
@@ -812,7 +816,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/reports/users');
+                ->get($this->api('/admin/reports/users'));
 
             if ($response->successful()) {
                 $data = $response->json()['data'] ?? [];
@@ -871,7 +875,7 @@ class AdminAuthController extends Controller
                     'Authorization' => 'Bearer ' . $token,
                 ])
                 // Categories live on the public route; /admin/categories does not exist.
-                ->get('https://fati-api.alertaraqc.com/api/categories');
+                ->get($this->api('/categories'));
 
             $categories = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -898,7 +902,7 @@ class AdminAuthController extends Controller
                     'Accept' => 'application/json',
                     'Authorization' => 'Bearer ' . $token,
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/activity');
+                ->get($this->api('/admin/activity'));
 
             $activities = $response->successful() ? $response->json()['data'] ?? [] : [];
         } catch (\Exception $e) {
@@ -956,7 +960,7 @@ class AdminAuthController extends Controller
                 ->acceptJson()
                 ->timeout(60)
                 ->attach('profile_picture', $stream, $file->getClientOriginalName())
-                ->post('https://fati-api.alertaraqc.com/api/profile/picture');
+                ->post($this->api('/profile/picture'));
 
             if (!$response->successful()) {
                 return back()->withErrors([
@@ -1011,7 +1015,7 @@ class AdminAuthController extends Controller
             $response = Http::withToken(session('admin_token'))
                 ->acceptJson()
                 ->timeout(30)
-                ->put('https://fati-api.alertaraqc.com/api/profile', $validated);
+                ->put($this->api('/profile'), $validated);
 
             if (!$response->successful()) {
                 return back()->withInput()->withErrors(
@@ -1060,7 +1064,7 @@ class AdminAuthController extends Controller
             $response = Http::withToken(session('admin_token'))
                 ->acceptJson()
                 ->timeout(30)
-                ->post('https://fati-api.alertaraqc.com/api/account/password', [
+                ->post($this->api('/account/password'), [
                     'current_password' => $request->input('current_password'),
                     'password' => $request->input('password'),
                     'password_confirmation' => $request->input('password_confirmation'),
@@ -1109,7 +1113,7 @@ class AdminAuthController extends Controller
                     'Authorization' => 'Bearer ' . $token,
                     'Content-Type' => 'application/json',
                 ])
-                ->get('https://fati-api.alertaraqc.com/api/admin/dashboard');
+                ->get($this->api('/admin/dashboard'));
 
             if ($response->successful()) {
                 $data = $response->json();

@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\Http;
 
 class GcashSettingsController extends Controller
 {
-    private const ENDPOINT = 'https://fati-api.alertaraqc.com/api/admin/settings/gcash';
+    private function endpoint(): string
+    {
+        return rtrim((string) config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/') . '/admin/settings/gcash';
+    }
 
     public function show(Request $request)
     {
@@ -16,7 +19,7 @@ class GcashSettingsController extends Controller
         $gcashError = null;
         try {
             $response = Http::withToken($request->session()->get('admin_token'))
-                ->acceptJson()->timeout(30)->get(self::ENDPOINT);
+                ->acceptJson()->timeout(30)->get($this->endpoint());
             if ($response->successful()) {
                 $gcash = $response->json('data');
             } else {
@@ -47,7 +50,7 @@ class GcashSettingsController extends Controller
                 $stream = fopen($file->getRealPath(), 'rb');
                 $client = $client->attach('qr_image', $stream, $file->getClientOriginalName());
             }
-            $response = $client->post(self::ENDPOINT, $values);
+            $response = $client->post($this->endpoint(), $values);
             if (! $response->successful()) {
                 return back()->withInput($request->only('account_name', 'account_number'))
                     ->withErrors($response->json('errors') ?: [

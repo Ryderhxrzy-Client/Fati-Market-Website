@@ -470,7 +470,7 @@
                         </li>
                         <li>
                             <strong>Our hosting provider</strong> &mdash; stores the app's database and
-                            uploaded images on the server we operate at <code>fati-api.alertaraqc.com</code>.
+                            uploaded images on the server we operate at <code>{{ parse_url((string) config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), PHP_URL_HOST) }}</code>.
                         </li>
                         <li>
                             <strong>A public emoji icon service</strong> &mdash; the app fetches category

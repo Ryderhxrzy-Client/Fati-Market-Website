@@ -18,7 +18,7 @@ use Tests\TestCase;
  */
 class TurnoverTest extends TestCase
 {
-    private const API = 'https://fati-api.alertaraqc.com/api';
+    private const API = 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api';
     private const REF = 'FMITEM1.7.aaaa';
     private const KEY = 'counter-key-for-the-tests-0123456789';
 

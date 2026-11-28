@@ -17,7 +17,7 @@ use Tests\TestCase;
  */
 class PickupTest extends TestCase
 {
-    private const API = 'https://fati-api.alertaraqc.com/api';
+    private const API = 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api';
     private const REF = 'FMQR1.15.abcd';
     private const KEY = 'pickup-key-for-the-tests-0123456789';
 
@@ -173,7 +173,7 @@ class PickupTest extends TestCase
 
     public function test_the_console_offers_the_panel_wherever_orders_are_completed(): void
     {
-        Http::fake(['fati-api.alertaraqc.com/api/*' => Http::response(['data' => []])]);
+        Http::fake(['fati-market-backend-production-fxmr3v.laravel.cloud/api/*' => Http::response(['data' => []])]);
 
         foreach (['/conversations', '/transactions/history'] as $path) {
             $response = $this->withSession($this->session)->get($path);

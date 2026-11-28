@@ -223,8 +223,9 @@
         const itemId = document.getElementById('editItemId').value;
         const status = document.getElementById('editStatus').value;
 
+        const API = @json(rtrim(config('services.fati.url', 'https://fati-market-backend-production-fxmr3v.laravel.cloud/api'), '/'));
         try {
-            const response = await fetch(`https://fati-api.alertaraqc.com/api/admin/items/${itemId}`, {
+            const response = await fetch(`${API}/admin/items/${itemId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
