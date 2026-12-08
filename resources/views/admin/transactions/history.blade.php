@@ -33,6 +33,7 @@
                         <th>Order</th>
                         <th>Item</th>
                         <th>Buyer</th>
+                        <th>Original seller</th>
                         <th class="num">Amount due</th>
                         <th>Payment</th>
                         <th>Status</th>
@@ -43,7 +44,7 @@
                 </thead>
                 <tbody id="ordersBody">
                     <tr>
-                        <td colspan="9" class="px-6 py-12 text-center">
+                        <td colspan="10" class="px-6 py-12 text-center">
                             <span class="loading-spinner"></span>
                             <p class="cell-sub" style="margin-top: 8px;">Loading orders…</p>
                         </td>
@@ -115,7 +116,7 @@
             renderRows();
         } catch (error) {
             document.getElementById('ordersBody').innerHTML = `
-                <tr><td colspan="9">
+                <tr><td colspan="10">
                     <div class="fm-empty">
                         <i class="fas fa-cloud-slash"></i>
                         <p>Could not load orders</p>
@@ -158,6 +159,7 @@
         if (!query) return true;
         const hay = [
             order.receipt_no, order.transaction_id, order.item?.title, order.buyer?.email, order.buyer?.name,
+            order.original_seller?.name, order.original_seller?.email, order.consigned_by,
             order.payment_method, order.status, order.payment_reference, order.pickup_date, order.pickup_date_formatted,
             order.refund_status, order.refund_reference,
         ].map(v => String(v ?? '').toLowerCase()).join(' ');
@@ -170,7 +172,7 @@
 
         if (!visible.length) {
             body.innerHTML = `
-                <tr><td colspan="9">
+                <tr><td colspan="10">
                     <div class="fm-empty">
                         <i class="fas fa-receipt"></i>
                         <p>No orders here</p>
@@ -183,6 +185,9 @@
         body.innerHTML = visible.map(order => {
             const item = order.item || {};
             const buyer = order.buyer || {};
+            const origSeller = order.original_seller || {};
+            const sellerEmail = origSeller.email || order.consigned_by || order.seller?.email || '';
+            const sellerName = origSeller.name || (sellerEmail ? sellerEmail.split('@')[0] : '—');
             const photo = (item.photos && item.photos[0]) || null;
             const open = MANAGE && (order.available_actions || []).length > 0;
 
@@ -201,6 +206,10 @@
                     <td>
                         <p class="cell-title">${FMOrders.esc(buyer.name || (buyer.email || '').split('@')[0] || 'Buyer')}</p>
                         <p class="cell-sub">${FMOrders.esc(buyer.email || '')}</p>
+                    </td>
+                    <td>
+                        <p class="cell-title">${FMOrders.esc(sellerName)}</p>
+                        <p class="cell-sub">${FMOrders.esc(sellerEmail)}</p>
                     </td>
                     <td class="num"><span class="cell-title money">${FMOrders.peso(order.amount_due)}</span></td>
                     <td>

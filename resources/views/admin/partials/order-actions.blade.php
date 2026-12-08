@@ -187,6 +187,9 @@ window.FMOrders = (function () {
         const order = current;
         const item = order.item || {};
         const buyer = order.buyer || {};
+        const origSeller = order.original_seller || {};
+        const sellerEmail = origSeller.email || order.consigned_by || order.seller?.email || '';
+        const sellerName = origSeller.name || (sellerEmail ? sellerEmail.split('@')[0] : '');
         const photo = (item.photos && item.photos[0]) || null;
         const buyerName = buyer.name || (buyer.email ? buyer.email.split('@')[0] : 'Buyer');
 
@@ -225,16 +228,31 @@ window.FMOrders = (function () {
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--surface-sunk); border-radius: 8px; margin-bottom: 14px;">
+                <div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--surface-sunk); border-radius: 8px; margin-bottom: ${sellerName ? '10px' : '14px'};">
                     ${buyer.profile_picture
                         ? `<img src="${attr(buyer.profile_picture)}" alt="" class="avatar" style="width: 36px; height: 36px;">`
                         : `<div class="avatar" style="width: 36px; height: 36px;">${esc(buyerName.charAt(0).toUpperCase())}</div>`}
                     <div style="min-width: 0; flex: 1;">
+                        <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-500);">Buyer</p>
                         <p class="cell-title" style="margin: 0;">${esc(buyerName)}</p>
                         <p class="cell-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(buyer.email || '')}</p>
                     </div>
                     ${buyer.wallet_points !== undefined ? badge(`${buyer.wallet_points} pts`, 'reward') : ''}
                 </div>
+
+                ${sellerName ? `
+                    <div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--surface-sunk); border-radius: 8px; margin-bottom: 14px; border: 1px solid var(--line);">
+                        ${origSeller.profile_picture
+                            ? `<img src="${attr(origSeller.profile_picture)}" alt="" class="avatar" style="width: 36px; height: 36px;">`
+                            : `<div class="avatar" style="width: 36px; height: 36px;">${esc(sellerName.charAt(0).toUpperCase())}</div>`}
+                        <div style="min-width: 0; flex: 1;">
+                            <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-500);">Original seller (sold to store)</p>
+                            <p class="cell-title" style="margin: 0;">${esc(sellerName)}</p>
+                            <p class="cell-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(sellerEmail)}</p>
+                        </div>
+                        ${badge('Seller', 'info')}
+                    </div>
+                ` : ''}
 
                 <div style="border-top: 1px solid var(--line); padding-top: 8px;">
                     ${row('Price', peso(order.subtotal))}
@@ -288,6 +306,16 @@ window.FMOrders = (function () {
                     <a href="${attr(order.handover_photo)}" target="_blank" rel="noopener">
                         <img src="${attr(order.handover_photo)}" alt="Handover" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px;">
                     </a>
+                ` : ''}
+
+                ${order.review ? `
+                    <div style="margin-top: 14px; padding: 12px 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #92400e;">Buyer review</span>
+                            <span style="font-size: 13px; font-weight: 700; color: #d97706;">${'★'.repeat(Math.min(5, Math.max(1, Number(order.review.rating) || 5)))}${'☆'.repeat(5 - Math.min(5, Math.max(1, Number(order.review.rating) || 5)))} ${Number(order.review.rating || 0).toFixed(1)}</span>
+                        </div>
+                        ${order.review.comment ? `<p style="margin: 4px 0 0; font-size: 13px; color: var(--ink-900);">${esc(order.review.comment)}</p>` : ''}
+                    </div>
                 ` : ''}
             </div>
 
