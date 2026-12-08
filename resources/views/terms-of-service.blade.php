@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service &middot; Fati Market</title>
-    <meta name="description" content="Terms governing the use of the Fati Market mobile application and marketplace.">
+    <title>Terms and Conditions &middot; Fati-Market</title>
+    <meta name="description" content="Terms and Conditions governing the use of the Fati-Market mobile application and marketplace.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,17 +13,96 @@
     </style>
 </head>
 <body>
-    <header class="masthead"><div class="masthead-inner"><p class="eyebrow">Fati Market</p><h1>Terms of Service</h1><p>These terms explain the rules for using the Fati Market mobile app and student marketplace.</p><span class="date-chip">Effective 13 September 2026</span></div></header>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <p class="eyebrow">Fati-Market</p>
+            <h1>Terms and Conditions</h1>
+            <p>Please read these Terms and Conditions before you create an account. By checking the box and signing up, you agree to follow them.</p>
+        </div>
+    </header>
     <div class="page"><main>
-        <section id="acceptance"><h2>1. Acceptance of these terms</h2><p>By creating an account or using Fati Market, you agree to these Terms of Service and our <a href="{{ route('privacy-policy') }}">Privacy Policy</a>. If you do not agree, do not use the app.</p><p>Fati Market is an independent student marketplace project. It is not owned, operated, sponsored, or endorsed by Our Lady of Fatima University or any other school.</p></section>
-        <section id="eligibility"><h2>2. Who may use Fati Market</h2><p>Fati Market is intended for university students. You must provide accurate account information and use an email address you are authorized to access. You are responsible for keeping your account and password secure.</p></section>
-        <section id="marketplace"><h2>3. Marketplace rules</h2><ul><li>Give accurate, honest descriptions and photos of items you offer.</li><li>Do not list illegal, unsafe, counterfeit, stolen, or prohibited items.</li><li>Do not use the app to harass, threaten, deceive, or impersonate another person.</li><li>Respect agreed pickup arrangements and communicate promptly if you need to change them.</li><li>Do not attempt to bypass the app's order, pickup, or verification process for fraudulent purposes.</li></ul><div class="callout"><p><strong>Users are responsible for their own listings and transactions.</strong> Fati Market helps students organize the marketplace but does not guarantee an item's condition, quality, availability, or suitability.</p></div></section>
-        <section id="payments"><h2>4. Payments and pickup</h2><p>Cash and GCash payments are arranged outside the app. Fati Market does not hold funds, process card payments, or act as a bank, escrow service, or payment processor. Never share your GCash PIN, password, one-time code, or other security credentials.</p><p>Payment proofs and reference numbers may be reviewed by administrators to confirm an order. Pickup codes are for confirming collection of the correct order and must not be shared with others.</p></section>
-        <section id="content"><h2>5. Your content</h2><p>You remain responsible for the photos, descriptions, messages, and other content you provide. By uploading content to Fati Market, you allow us to display and store it as needed to operate the marketplace, process orders, resolve disputes, and enforce these terms.</p></section>
-        <section id="moderation"><h2>6. Administration and enforcement</h2><p>We may remove listings or content, cancel or restrict access, or suspend accounts that violate these terms, create a risk to others, or interfere with the marketplace. We may keep records needed to investigate abuse, settle disputes, or meet legal obligations.</p></section>
-        <section id="availability"><h2>7. Availability and liability</h2><p>We aim to keep Fati Market available and accurate, but it is provided on an “as is” and “as available” basis. We do not promise uninterrupted access or that every listing will be error-free. To the extent allowed by law, Fati Market is not liable for losses arising from transactions, communications, payment arrangements, or pickup arrangements between users.</p></section>
-        <section id="changes"><h2>8. Changes to the service or terms</h2><p>We may change the app or these terms as the marketplace develops. The effective date at the top of this page shows when the current terms took effect. Continued use after an update means you accept the revised terms.</p></section>
-        <section id="contact"><h2>9. Contact</h2><p>For questions, concerns, or reports of misuse, contact us at <a href="mailto:admin@fatimarket.com">admin@fatimarket.com</a>. For information about how we handle personal data, see our <a href="{{ route('privacy-policy') }}">Privacy Policy</a>.</p><footer><p><a href="{{ route('home') }}">Fati Market home</a> &middot; <a href="{{ route('privacy-policy') }}">Privacy Policy</a></p></footer></section>
+        <section id="about">
+            <h2>1. About Fati-Market</h2>
+            <p>Fati-Market is a mobile application where used school supplies are listed, reserved, and sold. Ofelia's Store acts as the intermediary. Items are inspected, valued, and handed over at the store, and the store administrator manages listings, reservations, and transactions. The app is a capstone project of students of Our Lady of Fatima University &ndash; Antipolo Campus.</p>
+        </section>
+        <section id="accounts">
+            <h2>2. Accounts</h2>
+            <ul>
+                <li>You may sign in with a Gmail account through Google Sign-In, or register with another email address through a One-Time Password (OTP).</li>
+                <li>Signing in confirms that you own the email address. It does not confirm that you are a student or employee of the university.</li>
+                <li>Give accurate information, keep your account secure, and do not share your account or OTP. You are responsible for activity under your account.</li>
+                <li>If you are under 18, you need the permission of a parent or guardian to use the app.</li>
+            </ul>
+        </section>
+        <section id="sellers">
+            <h2>3. Listing Items (Sellers)</h2>
+            <ul>
+                <li>Items you upload stay private until Ofelia's Store inspects them. The store may approve or reject any item and assigns its point value.</li>
+                <li>You must own the item and describe it truthfully, including its condition, with real photos.</li>
+                <li>Prohibited items include illegal, stolen, counterfeit, hazardous, or non-school items that the store does not accept.</li>
+                <li>Items are handed to the store through coordination with the administrator in the in-app chat.</li>
+            </ul>
+        </section>
+        <section id="buyers">
+            <h2>4. Reservations, Down Payment, and Pick-up (Buyers)</h2>
+            <ul>
+                <li>A 50% down payment is required to reserve an item, to prevent bogus reservations. The item is reserved once the down payment is paid, and you will receive a QR/pick-up code to show at the store.</li>
+                <li>You choose a pick-up date from the days the store is open (8:00 AM to 6:00 PM). Pick-up is scheduled from the next open day, and the administrator may change the date when needed.</li>
+                <li>The remaining balance is paid at the store when you collect the item. Inspection, payment, and pick-up are all done at Ofelia's Store.</li>
+                <li>If the item is not picked up by the closing time of the scheduled pick-up date, the reservation is marked Overdue and the administrator decides on the next action.</li>
+            </ul>
+        </section>
+        <section id="refunds">
+            <h2>5. Refund Policy</h2>
+            <ul>
+                <li>The down payment is refundable only if you have a valid reason, approved by the store administrator. Examples of valid reasons are: the item is no longer available or was sold, the item is not as described, the store is closed or unable to serve you on the scheduled date, or you have an emergency and informed the administrator through the in-app chat before the cutoff time.</li>
+                <li>The down payment is non-refundable if you do not pick up the item and do not inform the administrator before the cutoff (no-show or "ghosting"), or if you cancel because you changed your mind, unless the administrator approves otherwise.</li>
+                <li>Approved refunds are returned through the original payment method within 3-5 working days. Payment processing fees, if any, are not refundable.</li>
+                <li>The administrator's decision on refunds is final, subject to the process in Section 10.</li>
+            </ul>
+        </section>
+        <section id="points">
+            <h2>6. Points</h2>
+            <ul>
+                <li>One (1) point is equivalent to &#8369;1.00 and can be used to reduce the price of items bought through the app.</li>
+                <li>Points are earned only when you complete a purchase through the app. You earn one (1) point for every &#8369;100.00 spent, credited once the administrator marks the order as completed.</li>
+                <li>Points have no cash value and cannot be transferred.</li>
+            </ul>
+        </section>
+        <section id="payments">
+            <h2>7. Payments</h2>
+            <p>Online payments are processed by a third-party payment provider. We do not store your card or e-wallet details. Cash payments are made at Ofelia's Store.</p>
+        </section>
+        <section id="conduct">
+            <h2>8. User Conduct</h2>
+            <p>You agree not to post false or misleading listings, harass or threaten other users or the administrator, use the chat for non-transaction purposes, attempt to avoid the store's inspection and payment process, or try to hack or damage the app.</p>
+        </section>
+        <section id="suspension">
+            <h2>9. Account Suspension</h2>
+            <p>The administrator may warn, suspend, or remove accounts for violations of these terms, including repeated no-shows, false listings, or abusive behavior.</p>
+        </section>
+        <section id="disputes">
+            <h2>10. Disputes and Concerns</h2>
+            <p>Contact the administrator first through the in-app chat. Your concern will be reviewed and answered as soon as possible.</p>
+        </section>
+        <section id="privacy">
+            <h2>11. Privacy and Your Data</h2>
+            <p>We collect your name, email address, profile information, item photos and details, chat messages, and transaction records to run the app, as stated in the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+            <ul>
+                <li>Your data is seen only by the store administrator and the researchers, and shared with the payment provider as needed for payments.</li>
+                <li>It is kept secure and used only for operating the app and for academic research of this study. Reports will not identify you.</li>
+                <li>You may ask to view, correct, or delete your data by contacting Mrs. Ofelia.</li>
+            </ul>
+        </section>
+        <section id="liability">
+            <h2>12. Limitation of Responsibility</h2>
+            <p>The app is provided "as is" as part of a research study. To the extent allowed by law, the developers and the university are not responsible for losses caused by other users' misconduct, interruptions in internet or payment services, or errors in the information users provide.</p>
+        </section>
+        <section id="changes">
+            <h2>13. Changes to These Terms</h2>
+            <p>We may update these terms. We will show a notice in the app, and continued use means you accept the updated terms.</p>
+            <footer><p><a href="{{ route('home') }}">Fati Market home</a> &middot; <a href="{{ route('privacy-policy') }}">Privacy Policy</a></p></footer>
+        </section>
     </main></div>
 </body>
 </html>
